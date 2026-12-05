@@ -81,3 +81,13 @@ A Cursor planning agent should review these items and fold the useful ones into 
 - Vite 8.4.0 (Nov 26) adds an opt-in `server.fs.strict: 'extended'` for wider dev-server file-access checks, plugin names in hook errors, worker chunks in the manifest, CSS preload retries and compressed wasm in preview. This repo is on `^8.3.x`, so Dependabot will bring it in; no action needed. [v8.4.0](https://github.com/vitejs/vite/releases/tag/v8.4.0) · [support policy](https://vite.dev/releases)
 
 - Conductor moved its agent-workspace desktop app from Tauri to Electron (0.95.0, Nov 16; numbers posted Nov 24), keeping its Rust local server: workspaces open 71% faster, startup-to-render is 4.6x faster and RAM is 35% lower, while the download grew from about 200 MB to about 500 MB. A real-world counterpoint to "Tauri is always lighter": measure cold start and RAM on the real WebView (WebKitGTK on Linux, WebView2 on Windows) rather than assume. [Conductor 0.95.0](https://www.conductor.build/changelog/0.95.0-agents-that-manage-your-local-workspaces) · [X post](https://x.com/charlieholtz/status/2125351294965805147)
+
+## 2026-12-05
+
+**News and updates**
+
+- G.SKILL's official download page was [hacked to serve a Windows backdoor](https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/) (reported Dec 4): links for Trident Z Lighting Control (v1.00.31–1.00.38) and the Ripjaws KM570 keyboard software pointed to a lookalike domain whose installer also installed the real utility, plus a backdoor (HijackLoader) hidden in a signed app's `app.asar`, with a `TechMaxliteTechSoft` folder and a startup entry. Early Dec 5 UTC the page listed no Windows installer. ChromaFlow already drives RAM RGB through the OpenRGB SDK, and its Windows conflict catalog (crates/chromaflow-core/src/windows/conflicts.rs) has no G.SKILL entry.
+
+**Tasks for the planning agent**
+
+- [ ] Add G.SKILL Trident Z Lighting Control to the Windows conflict catalog (confirm the process names from a clean install) and add a docs/HARDWARE.md note that G.SKILL RAM RGB works through the OpenRGB SDK path without the vendor installer, linking the incident — users looking for G.SKILL lighting control right now should know they don't need the vendor download. Label: `[AGENT]` · Priority: P3 · https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/
